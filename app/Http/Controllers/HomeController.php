@@ -17,9 +17,18 @@ class HomeController extends Controller
         ];
 
         $slides = [
-            ['image' => 'cnef-img.png', 'alt' => 'Participants réunis autour d’une table de conférence', 'tag' => 'CNEF Gabon'],
-            ['image' => 'image3.jpeg', 'alt' => 'Siège de la Banque des États de l\'Afrique Centrale (BEAC)', 'tag' => 'Siège de la BEAC'],
-            ['image' => 'epargne-croissance.jpg', 'alt' => 'Jeunes pousses sur des piles de pièces symbolisant l’épargne et la croissance', 'tag' => 'Épargne et croissance économique'],
+            ['image' => 'economie-gabonaise/agro-industrie.jpg', 'alt' => 'Régimes de palmier à huile devant une usine', 'tag' => 'Agriculture et agro-industrie — La transformation du palmier à huile'],
+            ['image' => 'economie-gabonaise/banques.jpg', 'alt' => 'Façade d’une agence BGFIBank', 'tag' => 'Banques et finance — L’accès aux services bancaires'],
+            ['image' => 'economie-gabonaise/port.jpg', 'alt' => 'Terminal portuaire et rangées de conteneurs', 'tag' => 'Commerce et infrastructures — Le transport maritime de marchandises'],
+            ['image' => 'economie-gabonaise/fret-ferroviaire.jpg', 'alt' => 'Train de marchandises chargé de grumes', 'tag' => 'Transport et infrastructures — Le fret ferroviaire'],
+            ['image' => 'economie-gabonaise/exploitation-forestiere.jpg', 'alt' => 'Ouvriers et engins dans un parc à grumes', 'tag' => 'Exploitation forestière — La manutention des grumes'],
+            ['image' => 'economie-gabonaise/industrie-du-bois.jpg', 'alt' => 'Ouvriers près d’une presse dans une usine de transformation du bois', 'tag' => 'Industrie du bois — La transformation en usine'],
+            ['image' => 'economie-gabonaise/extraction-miniere.jpg', 'alt' => 'Chargeuse et camion sur un site minier', 'tag' => 'Mines et manganèse — L’extraction du minerai'],
+            ['image' => 'economie-gabonaise/transport-minier.jpg', 'alt' => 'Train de fret sur une voie longeant un talus', 'tag' => 'Mines et manganèse — L’acheminement du minerai par rail'],
+            ['image' => 'economie-gabonaise/plateformes-petrolieres.jpg', 'alt' => 'Plateformes pétrolières et navire en mer', 'tag' => 'Pétrole et hydrocarbures — La production en mer'],
+            ['image' => 'economie-gabonaise/installations-petrolieres.jpg', 'alt' => 'Équipe en casque au milieu d’installations industrielles', 'tag' => 'Pétrole et hydrocarbures — Les installations de production'],
+            ['image' => 'economie-gabonaise/forage.jpg', 'alt' => 'Technicien devant une tour de forage', 'tag' => 'Pétrole et hydrocarbures — Les opérations de forage'],
+            ['image' => 'economie-gabonaise/tourisme.jpg', 'alt' => 'Éléphants sur une plage au coucher du soleil', 'tag' => 'Tourisme et économie verte — La découverte du littoral et de sa faune'],
         ];
 
         $members = collect([

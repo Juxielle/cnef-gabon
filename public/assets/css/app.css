@@ -159,7 +159,10 @@ main{padding-top:var(--nav)}
 .hcar-arrow{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;flex-shrink:0}
 .hcar-arrow:hover{background:rgba(255,255,255,.22)}
 .hcar-arrow svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round}
-@media(max-width:640px){.hcar-controls{right:5vw;bottom:16px}}
+@media(max-width:640px){
+  .hcar-controls{right:5vw;bottom:16px}
+  .hcar-tag{bottom:60px;max-width:90vw}
+}
 .members-album{position:absolute;z-index:4;top:calc(50% - 280px);right:5vw;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
 .members-album-stack{position:relative;width:350px;height:160px;filter:drop-shadow(0 14px 28px rgba(0,0,0,.32))}
 .members-album-stack::before{content:'';position:absolute;z-index:0;left:50%;top:50%;width:150px;height:150px;border-radius:50%;border:2px solid rgba(255,255,255,.35);transform:translate(-50%,-50%) scale(1.08);animation:members-aura 2.8s ease-in-out infinite}
