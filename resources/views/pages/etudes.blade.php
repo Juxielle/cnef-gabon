@@ -9,7 +9,7 @@
   <h2 class="sh rv">Études et publications</h2>
   <p class="si rv">Le CNEF produit des analyses économiques et financières rigoureuses pour éclairer les décisions de politique publique et stimuler la transformation structurelle du Gabon.</p>
 
-  <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start">
+  <div class="etudes-layout">
     <div class="texte-list">
       @foreach ($etudes as $etude)
         <a href="{{ route('etudes.index', ['etude' => $etude->id]) }}" class="texte-item" style="display:block;text-decoration:none;{{ $etudeActive && $etudeActive->id === $etude->id ? 'border-color:var(--vert)' : '' }}">
@@ -19,7 +19,7 @@
       @endforeach
     </div>
 
-    <div style="background:#fff;border:1px solid var(--brd);border-radius:var(--rl);padding:32px;position:sticky;top:calc(var(--nav)+12px)">
+    <div class="etude-detail">
       @if ($etudeActive)
         <div style="font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.12em;color:var(--vert);margin-bottom:12px">{{ $etudeActive->categorie }} · {{ $etudeActive->date_publication }}</div>
         <div style="font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:600;color:var(--txt);margin-bottom:14px;line-height:1.3">{{ $etudeActive->titre }}</div>

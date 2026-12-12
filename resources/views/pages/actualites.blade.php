@@ -9,7 +9,7 @@
 <div style="background:var(--vert-f);padding:36px 5vw 0;position:sticky;top:var(--nav);z-index:50">
   <p style="font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-bottom:6px">Communication &amp; veille mondiale</p>
   <h2 style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;color:#fff;margin-bottom:20px;line-height:1.15">Actualités du CNEF &amp; innovation financière mondiale</h2>
-  <div style="display:flex;gap:0">
+  <div class="actu-tabs">
     <a href="{{ route('actualites.index', ['tab' => 'cnef']) }}" class="actu-tab {{ $tab === 'cnef' ? 'actu-tab-on' : '' }}">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
       Communiqués CNEF
@@ -30,7 +30,7 @@
       @endforeach
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px">
       @forelse ($actualites as $actu)
         <div class="actu-card-new">
           <div class="acn-img" style="background:{{ $actu->fond_couleur }}">
@@ -73,7 +73,7 @@
       ];
     @endphp
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px">
       @forelse ($veilleItems as $item)
         @php
           $cs = $catStyle[$item->categorie] ?? $catStyle['fintech'];

@@ -39,6 +39,27 @@ document.addEventListener('click', e => {
 });
 window.addEventListener('resize', closeDropdowns);
 document.addEventListener('DOMContentLoaded', () => {
+  const toggle = document.querySelector('.nav-mobile-toggle');
+  if (toggle) {
+    const closeMenu = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      closeDropdowns();
+    };
+    toggle.addEventListener('click', () => {
+      if (toggle.getAttribute('aria-expanded') === 'true') closeMenu();
+      else toggle.setAttribute('aria-expanded', 'true');
+    });
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.site-nav')) closeMenu();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+    matchMedia('(max-width: 860px)').addEventListener('change', closeMenu);
+  }
   document.querySelectorAll('.nav-dropdown').forEach(dd => {
     dd.addEventListener('mouseenter', () => openDropdown(dd));
     dd.addEventListener('mouseleave', () => scheduleCloseDropdown(dd));

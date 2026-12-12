@@ -13,7 +13,8 @@
     </div>
   </a>
 
-  <div class="nav-menu">
+  <button class="nav-mobile-toggle nav-btn" type="button" aria-controls="site-menu" aria-expanded="false">Menu</button>
+  <div class="nav-menu" id="site-menu">
     <a class="nav-btn {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Accueil</a>
     <span class="nav-sep"></span>
 

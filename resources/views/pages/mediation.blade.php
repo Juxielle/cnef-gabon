@@ -59,7 +59,7 @@
         Tous les établissements ayant formellement adhéré au dispositif en République Gabonaise sont soumis à la procédure de médiation amiable.
       </p>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px">
         @foreach ($branches as $b)
           <div style="background:var(--gris);border:1px solid var(--brd);border-radius:var(--rl);padding:22px;display:flex;flex-direction:column;justify-content:space-between">
             <div>
