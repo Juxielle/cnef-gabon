@@ -73,8 +73,7 @@
   <div style="flex:1;display:flex;align-items:center;padding:60px 5vw 180px;position:relative;z-index:2">
     <div style="max-width:720px">
       <div class="hero-badge"><span class="hero-dot"></span>Autorité de régulation financière — République Gabonaise</div>
-      <h1 class="hero-h1">Réguler, protéger<br>et faire progresser<br>l'économie <em>gabonaise</em></h1>
-      <p class="hero-sub">Institué par le Règlement CEMAC N° 03/2019/UMAC/CM du 12 décembre 2019, le CNEF supervise l'ensemble du secteur financier gabonais — banques, établissements de paiement, marchés financiers, assurances et microfinance — protège les consommateurs et accompagne, aux côtés de la BEAC et de la COBAC, la transformation économique du pays.</p>
+      <h1 class="hero-h1">Conseiller, formuler des recommandations et mener des études de politique économique, monétaire, bancaire et financière du <em>Gabon</em>.</h1>
       <div class="hero-btns">
         <a class="btn-or" href="{{ route('barometre.index') }}">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
