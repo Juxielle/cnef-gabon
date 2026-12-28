@@ -2,11 +2,46 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreMediateurCandidatureRequest;
+use App\Models\MediateurCandidature;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class MediationController extends Controller
 {
+    public function candidature(): View
+    {
+        return view('pages.candidature', ['branches' => MediateurCandidature::BRANCHES]);
+    }
+
+    public function storeCandidature(StoreMediateurCandidatureRequest $request): RedirectResponse
+    {
+        $pieces = [];
+        try {
+            foreach ($request->file('pieces', []) as $file) {
+                $path = $file->store('mediation/candidatures', 'local');
+                if (! $path) {
+                    throw new \RuntimeException('Échec du stockage de la pièce jointe.');
+                }
+                $pieces[] = $path;
+            }
+
+            MediateurCandidature::create($request->safe()->except('pieces') + [
+                'pieces_jointes' => $pieces,
+                'statut' => 'recue',
+            ]);
+        } catch (\Throwable $exception) {
+            Storage::disk('local')->delete($pieces);
+            throw $exception;
+        }
+
+        return redirect()->route('mediation.candidature')->with('success', app()->isLocale('en')
+            ? 'Application received. CNEF will review it during the next call for applications.'
+            : 'Candidature enregistrée. Le CNEF étudiera votre dossier lors du prochain appel à candidatures.');
+    }
+
     /**
      * Présentation de la Médiation Financière en République Gabonaise
      * et orientation vers le Portail Numérique autonome dédié.

@@ -16,6 +16,7 @@ class ChatbotController extends Controller
         $mediationUrl = config('app.mediation_portal_url', 'http://cnef-mediation.test');
 
         $intents = [
+            [['candidat', 'postuler', 'devenir mediateur', 'become a mediator', 'mediator application'], 'Le CNEF reçoit les candidatures de médiateurs financiers. Consultez les conditions et déposez votre dossier en ligne.', 'Candidature médiateur', route('mediation.candidature')],
             [['suivre', 'suivi dossier', 'suivi mediation', 'etat dossier', 'code confidentiel', 'reference saisine', 'track', 'tracking', 'case status', 'confidential code'], "Le suivi des dossiers de médiation (format MF-YYYY-XXXXXX) s'effectue en direct sur le portail officiel de la Médiation Financière.", 'Suivre mon dossier', $mediationUrl.'/suivi'],
             [['mediation', 'litige', 'plainte', 'reclamation', 'fraude', 'compte bloque', 'dispute', 'complaint', 'fraud', 'blocked account'], "La médiation financière du CNEF est un dispositif gratuit destiné à faciliter le règlement amiable des litiges avec un établissement financier. Consultez notre page de présentation ou accédez au portail dédié.", 'Découvrir la médiation', route('mediation.index')],
 

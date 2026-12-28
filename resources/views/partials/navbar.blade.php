@@ -51,8 +51,16 @@
       </div>
     </div>
 
-    {{-- Clic vers la Médiation : ouvre la page de présentation de la Médiation financière --}}
-    <a class="nav-btn nav-cta {{ $isMediation ? 'active' : '' }}" href="{{ route('mediation.index') }}">Médiation</a>
+    <div class="nav-dropdown" id="nav-dropdown-mediation">
+      <button class="nav-btn nav-cta nav-dd-trigger {{ $isMediation ? 'active' : '' }}" type="button" onclick="toggleDropdown(event,'mediation')" aria-controls="nav-dd-menu-mediation">
+        Médiation
+        <svg class="nav-dd-arrow" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="nav-dd-menu" id="nav-dd-menu-mediation">
+        <a class="nav-dd-item {{ request()->routeIs('mediation.index') ? 'active' : '' }}" href="{{ route('mediation.index') }}">Médiation financière</a>
+        <a class="nav-dd-item {{ request()->routeIs('mediation.candidature') ? 'active' : '' }}" href="{{ route('mediation.candidature') }}">Candidature médiateur</a>
+      </div>
+    </div>
 
     <form class="language-switcher" aria-label="Choisir la langue">
       <label for="site-language" class="sr-only">Choisir la langue</label>

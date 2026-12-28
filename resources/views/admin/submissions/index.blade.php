@@ -28,12 +28,12 @@
                   @if ($statusType === 'boolean')
                     <span class="astatus {{ $item->{$field} ? 'astatus-resolu' : 'astatus-nouveau' }}">{{ $item->{$field} ? 'Traité' : 'À traiter' }}</span>
                   @else
-                    <span class="astatus astatus-{{ $item->{$field} }}">{{ ucfirst(str_replace('_',' ', $item->{$field})) }}</span>
+                    <span class="astatus astatus-{{ $item->{$field} }}">{{ $statusOptions[$item->{$field}] ?? ucfirst(str_replace('_',' ', $item->{$field})) }}</span>
                   @endif
                 @elseif ($field === 'created_at')
                   {{ $item->created_at->format('d/m/Y H:i') }}
                 @else
-                  <span @unless(in_array($field, ['type_agrement', 'objet'], true)) translate="no" @endunless>{{ \Illuminate\Support\Str::limit((string) data_get($item, $field), 60) }}</span>
+                  <span @unless(in_array($field, ['type_agrement', 'objet', 'branche'], true)) translate="no" @endunless>{{ \Illuminate\Support\Str::limit((string) data_get($item, $field), 60) }}</span>
                 @endif
               </td>
             @endforeach

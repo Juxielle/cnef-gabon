@@ -184,8 +184,9 @@ section.sec{padding:80px 5vw}
 .stag::before{content:'';display:block;width:22px;height:2px;background:var(--or);border-radius:2px}
 .stag.light{color:var(--or)}
 .stag.light::before{background:rgba(232,163,23,.5)}
-h2.sh{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,3.8vw,46px);font-weight:600;line-height:1.15;color:var(--txt);margin-bottom:14px}
-h2.sh.light{color:#fff}
+.candidature-title,h2.sh{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,3.8vw,46px);font-weight:600;line-height:1.15;color:var(--txt);margin-bottom:14px}
+.candidature-title,h2.sh.light{color:#fff}
+#formulaire-candidature{scroll-margin-top:var(--nav)}
 p.si{font-size:15.5px;font-weight:300;line-height:1.75;color:var(--txt2);max-width:640px;margin-bottom:50px}
 p.si.light{color:rgba(255,255,255,.58)}
 

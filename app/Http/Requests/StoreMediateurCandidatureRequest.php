@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\MediateurCandidature;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreMediateurCandidatureRequest extends FormRequest
@@ -27,10 +29,10 @@ class StoreMediateurCandidatureRequest extends FormRequest
             'nom' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:150'],
             'telephone' => ['nullable', 'string', 'max:30'],
-            'branche' => ['required', 'string', 'max:150'],
+            'branche' => ['required', 'string', Rule::in(array_keys(MediateurCandidature::BRANCHES))],
             'lettre_motivation' => ['nullable', 'string', 'max:5000'],
-            'pieces' => ['nullable', 'array', 'max:5'],
-            'pieces.*' => ['file', 'max:10240', 'mimes:pdf,jpg,jpeg,png,docx'],
+            'pieces' => ['nullable', 'array', 'max:13'],
+            'pieces.*' => ['file', 'max:15360', 'mimes:pdf,jpg,jpeg,png,doc,docx'],
         ];
     }
 
@@ -42,9 +44,9 @@ class StoreMediateurCandidatureRequest extends FormRequest
             'email.required' => "L'email est obligatoire.",
             'email.email' => 'Veuillez saisir une adresse email valide.',
             'branche.required' => 'Merci de sélectionner la branche visée.',
-            'pieces.*.max' => 'Chaque fichier ne doit pas dépasser 10 Mo.',
-            'pieces.*.mimes' => 'Formats acceptés : PDF, JPG, PNG, DOCX.',
-            'pieces.max' => '5 fichiers maximum.',
+            'pieces.*.max' => 'Chaque fichier ne doit pas dépasser 15 Mo.',
+            'pieces.*.mimes' => 'Formats acceptés : PDF, JPG, PNG, DOC et DOCX.',
+            'pieces.max' => '13 fichiers maximum.',
         ];
     }
 }

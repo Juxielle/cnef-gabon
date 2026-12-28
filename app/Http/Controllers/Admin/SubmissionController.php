@@ -46,6 +46,7 @@ abstract class SubmissionController extends Controller
             'routeBase' => $this->routeBase,
             'columns' => $this->columns,
             'items' => $items,
+            'statusOptions' => $this->statusOptions,
             'statusField' => $this->statusField,
             'statusType' => $this->statusType,
         ]);

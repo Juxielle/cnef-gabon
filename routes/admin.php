@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EtudeController;
 use App\Http\Controllers\Admin\LienUtileController;
+use App\Http\Controllers\Admin\MediateurCandidatureController;
 use App\Http\Controllers\Admin\SecteurEconomiqueController;
 use App\Http\Controllers\Admin\TexteReglementaireController;
 use App\Http\Controllers\Admin\VeilleInnovationController;
@@ -38,6 +39,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         foreach ([
             'messages' => ContactMessageController::class,
+            'candidatures' => MediateurCandidatureController::class,
             'agrement-dossiers' => AgrementDossierController::class,
         ] as $prefix => $controller) {
             Route::get($prefix, [$controller, 'index'])->name($prefix.'.index');

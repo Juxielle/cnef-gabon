@@ -37,6 +37,7 @@ class PagesSmokeTest extends TestCase
             '/actualites?tab=veille&veille_categorie=ia',
             '/liens-utiles',
             '/mediation-financiere',
+            '/mediation-financiere/candidature',
         ];
 
         foreach ($pages as $page) {
@@ -54,7 +55,6 @@ class PagesSmokeTest extends TestCase
             '/mediation-financiere/fonds-documentaire',
             '/mediation-financiere/contacts-utiles',
             '/mediation-financiere/suivi',
-            '/mediation-financiere/candidature',
         ];
 
         foreach ($redirectPages as $page) {

@@ -59,11 +59,15 @@
       </a>
     </details>
 
-    <details class="admin-nav-group" name="admin-menu" @if(request()->routeIs('admin.messages.*')) open @endif>
+    <details class="admin-nav-group" name="admin-menu" @if(request()->routeIs('admin.messages.*', 'admin.candidatures.*')) open @endif>
       <summary>Communication</summary>
       <a class="admin-nav-link {{ request()->routeIs('admin.messages.*') ? 'active' : '' }}" href="{{ route('admin.messages.index') }}">
         <svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
         Messages de contact
+      </a>
+      <a class="admin-nav-link {{ request()->routeIs('admin.candidatures.*') ? 'active' : '' }}" href="{{ route('admin.candidatures.index') }}">
+        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M17 11l2 2 4-5"/><circle cx="8.5" cy="7" r="4"/></svg>
+        Candidatures médiateur
       </a>
     </details>
 

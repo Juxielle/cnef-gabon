@@ -1,21 +1,28 @@
 /* ==== NAVBAR : menus déroulants ==== */
 const dropdownCloseTimers = new Map();
 
+function closeDropdown(dd) {
+  clearTimeout(dropdownCloseTimers.get(dd));
+  dd.classList.remove('open');
+  dd.querySelector('.nav-dd-trigger').setAttribute('aria-expanded', 'false');
+  delete dd.dataset.hovered;
+}
 function openDropdown(dd) {
   clearTimeout(dropdownCloseTimers.get(dd));
-  document.querySelectorAll('.nav-dropdown.open').forEach(d => { if (d !== dd) d.classList.remove('open'); });
+  document.querySelectorAll('.nav-dropdown.open').forEach(d => { if (d !== dd) closeDropdown(d); });
   dd.classList.add('open');
+  dd.querySelector('.nav-dd-trigger').setAttribute('aria-expanded', 'true');
   positionDropdown(dd);
 }
 function scheduleCloseDropdown(dd) {
   clearTimeout(dropdownCloseTimers.get(dd));
-  dropdownCloseTimers.set(dd, setTimeout(() => dd.classList.remove('open'), 220));
+  dropdownCloseTimers.set(dd, setTimeout(() => closeDropdown(dd), 220));
 }
 function toggleDropdown(e, name) {
   e.stopPropagation();
   const dd = document.getElementById('nav-dropdown-' + name);
   if (!dd) return;
-  const wasOpen = dd.classList.contains('open');
+  const wasOpen = dd.classList.contains('open') && !dd.dataset.hovered;
   closeDropdowns();
   if (!wasOpen) openDropdown(dd);
 }
@@ -29,10 +36,7 @@ function positionDropdown(dd) {
   menu.style.left = left + 'px';
 }
 function closeDropdowns() {
-  document.querySelectorAll('.nav-dropdown.open').forEach(d => {
-    clearTimeout(dropdownCloseTimers.get(d));
-    d.classList.remove('open');
-  });
+  document.querySelectorAll('.nav-dropdown.open').forEach(closeDropdown);
 }
 document.addEventListener('click', e => {
   if (!e.target.closest('.nav-dropdown')) closeDropdowns();
@@ -61,8 +65,24 @@ document.addEventListener('DOMContentLoaded', () => {
     matchMedia('(max-width: 860px)').addEventListener('change', closeMenu);
   }
   document.querySelectorAll('.nav-dropdown').forEach(dd => {
-    dd.addEventListener('mouseenter', () => openDropdown(dd));
-    dd.addEventListener('mouseleave', () => scheduleCloseDropdown(dd));
+    dd.querySelector('.nav-dd-trigger').setAttribute('aria-expanded', 'false');
+    dd.addEventListener('mouseenter', () => {
+      if (matchMedia('(hover: hover)').matches && !dd.classList.contains('open')) {
+        dd.dataset.hovered = 'true';
+        openDropdown(dd);
+      }
+      clearTimeout(dropdownCloseTimers.get(dd));
+    });
+    dd.addEventListener('mouseleave', () => {
+      if (matchMedia('(hover: hover)').matches) scheduleCloseDropdown(dd);
+    });
+    dd.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && dd.classList.contains('open')) {
+        event.stopPropagation();
+        closeDropdown(dd);
+        dd.querySelector('.nav-dd-trigger').focus();
+      }
+    });
   });
 });
 
@@ -194,9 +214,10 @@ function renderFileList(inputId, listId) {
   list.innerHTML = files.map(f => `
     <div class="file-item">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-linecap="round"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-      <span class="file-item-name">${f.name}</span>
+      <span class="file-item-name"></span>
       <span style="font-size:11px;color:rgba(255,255,255,.3)">${(f.size / 1024).toFixed(0)} ${document.documentElement.lang === 'en' ? 'KB' : 'Ko'}</span>
     </div>`).join('');
+  list.querySelectorAll('.file-item-name').forEach((el, i) => { el.textContent = files[i].name; });
 }
 
 /* ==== ASSISTANT CNEF ==== */

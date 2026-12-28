@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'candidat' => ['CNEF accepts applications for financial mediator positions. Check the requirements and apply online.', 'Mediator application'],
     'suivre' => ['Track mediation cases (format MF-YYYY-XXXXXX) directly on the official financial mediation portal.', 'Track my case'],
     'mediation' => ['CNEF offers free financial mediation to help settle disputes with financial institutions. Read the overview or visit the dedicated portal.', 'Explore mediation'],
     'agrement' => ['CNEF reviews licence applications and sends its opinion to COBAC, COSUMAF or the Ministry of Finance depending on the activity. The licensing page explains the categories and steps.', 'View licensing procedures'],

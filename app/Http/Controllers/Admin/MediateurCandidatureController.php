@@ -37,10 +37,10 @@ class MediateurCandidatureController extends SubmissionController
             ['label' => 'Nom', 'value' => $item->nom],
             ['label' => 'Email', 'value' => $item->email],
             ['label' => 'Téléphone', 'value' => $item->telephone ?: '—'],
-            ['label' => 'Branche visée', 'value' => $item->branche],
+            ['label' => 'Branche visée', 'value' => $item->branche, 'translate' => true],
             ['label' => 'Lettre de motivation', 'value' => $item->lettre_motivation ?: '—', 'full' => true],
             ['label' => 'Pièces jointes', 'files' => $item->pieces_jointes ?? [], 'full' => true],
-            ['label' => 'Reçue le', 'value' => $item->created_at->format('d/m/Y à H:i')],
+            ['label' => 'Reçue le', 'value' => $item->created_at->format(app()->isLocale('en') ? 'd/m/Y H:i' : 'd/m/Y à H:i')],
         ];
     }
 }

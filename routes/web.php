@@ -43,6 +43,9 @@ Route::get('/liens-utiles', [LienUtileController::class, 'index'])->name('liens.
 
 // ── MÉDIATION FINANCIÈRE (PRÉSENTATION DU DISPOSITIF & REDIRECTION) ──
 Route::get('/mediation-financiere', [MediationController::class, 'index'])->name('mediation.index');
+Route::get('/mediation-financiere/candidature', [MediationController::class, 'candidature'])->name('mediation.candidature');
+Route::post('/mediation-financiere/candidature', [MediationController::class, 'storeCandidature'])
+    ->middleware('throttle:10,1')->name('mediation.candidature.store');
 Route::redirect('/mediation-financiere/{any}', '/mediation-financiere')->where('any', '.*');
 
 
