@@ -33,7 +33,7 @@
                 @elseif ($field === 'created_at')
                   {{ $item->created_at->format('d/m/Y H:i') }}
                 @else
-                  {{ \Illuminate\Support\Str::limit((string) data_get($item, $field), 60) }}
+                  <span @unless(in_array($field, ['type_agrement', 'objet'], true)) translate="no" @endunless>{{ \Illuminate\Support\Str::limit((string) data_get($item, $field), 60) }}</span>
                 @endif
               </td>
             @endforeach
@@ -53,10 +53,6 @@
     </table>
   </div>
 
-  @if ($items->hasPages())
-    <div style="padding:16px 22px;border-top:1px solid var(--brd)">
-      {{ $items->links() }}
-    </div>
-  @endif
+  {{ $items->onEachSide(1)->links() }}
 </div>
 @endsection

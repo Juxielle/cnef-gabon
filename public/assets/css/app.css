@@ -143,6 +143,8 @@ main{padding-top:var(--nav)}
 .hstat-l{font-size:11.5px;color:rgba(255,255,255,.48);line-height:1.5;margin-top:4px}
 
 /* ── HERO CAROUSEL (fond plein cadre) ── */
+.hcar-content{--social-offset:clamp(40px,5vw,64px);flex:1;display:flex;align-items:center;padding:60px 5vw calc(152px - var(--social-offset));position:relative;z-index:2}
+.hero-social{margin-top:calc(64px + var(--social-offset));padding-top:28px;border-top:1px solid rgba(255,255,255,.1)}
 .hcar{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;z-index:0}
 .hcar-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.4s ease}
 .hcar-slide.on{opacity:1;visibility:visible;z-index:1}

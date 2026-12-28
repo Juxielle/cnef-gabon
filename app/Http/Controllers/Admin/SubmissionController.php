@@ -39,7 +39,7 @@ abstract class SubmissionController extends Controller
 
     public function index(): View
     {
-        $items = $this->model::query()->latest()->paginate(15);
+        $items = $this->model::query()->latest()->orderByDesc('id')->paginate(15);
 
         return view('admin.submissions.index', [
             'title' => $this->title,

@@ -12,66 +12,67 @@
 
     <a class="admin-nav-link {{ request()->routeIs('admin.agrement-dossiers.*') ? 'active' : '' }}" href="{{ route('admin.agrement-dossiers.index') }}">
       <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>
-      Dossiers d’agrément <span class="admin-nav-count">{{ \App\Models\AgrementDossier::count() }}</span>
+      Dossiers d’agrément
     </a>
 
-    <div class="admin-nav-group">Contenu du site</div>
-    <a class="admin-nav-link {{ request()->routeIs('admin.annonces.*') ? 'active' : '' }}" href="{{ route('admin.annonces.index') }}">
-      <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-      Annonces <span class="admin-nav-count">{{ \App\Models\Annonce::count() }}</span>
-    </a>
-    <a class="admin-nav-link {{ request()->routeIs('admin.acteurs.*') ? 'active' : '' }}" href="{{ route('admin.acteurs.index') }}">
-      <svg viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M3 7l9-4 9 4M4 10v11M20 10v11"/></svg>
-      Acteurs <span class="admin-nav-count">{{ \App\Models\Acteur::count() }}</span>
-    </a>
-    <a class="admin-nav-link {{ request()->routeIs('admin.textes.*') ? 'active' : '' }}" href="{{ route('admin.textes.index') }}">
-      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 006.5 22H20V2H6.5A2.5 2.5 0 004 4.5v15z"/></svg>
-      Veille réglementaire <span class="admin-nav-count">{{ \App\Models\TexteReglementaire::count() }}</span>
-    </a>
-    <a class="admin-nav-link {{ request()->routeIs('admin.etudes.*') ? 'active' : '' }}" href="{{ route('admin.etudes.index') }}">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      Études <span class="admin-nav-count">{{ \App\Models\Etude::count() }}</span>
-    </a>
-    <a class="admin-nav-link {{ request()->routeIs('admin.actualites.*') ? 'active' : '' }}" href="{{ route('admin.actualites.index') }}">
-      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
-      Actualités CNEF <span class="admin-nav-count">{{ \App\Models\Actualite::count() }}</span>
-    </a>
-    <a class="admin-nav-link {{ request()->routeIs('admin.veille-innovations.*') ? 'active' : '' }}" href="{{ route('admin.veille-innovations.index') }}">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20"/></svg>
-      Veille innovation <span class="admin-nav-count">{{ \App\Models\VeilleInnovation::count() }}</span>
-    </a>
-    <a class="admin-nav-link {{ request()->routeIs('admin.liens.*') ? 'active' : '' }}" href="{{ route('admin.liens.index') }}">
-      <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-      Liens utiles <span class="admin-nav-count">{{ \App\Models\LienUtile::count() }}</span>
-    </a>
+    <details class="admin-nav-group" name="admin-menu" @if(request()->routeIs('admin.annonces.*', 'admin.acteurs.*', 'admin.textes.*', 'admin.etudes.*', 'admin.actualites.*', 'admin.veille-innovations.*', 'admin.liens.*')) open @endif>
+      <summary>Contenu du site</summary>
+      <a class="admin-nav-link {{ request()->routeIs('admin.annonces.*') ? 'active' : '' }}" href="{{ route('admin.annonces.index') }}">
+        <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+        Annonces
+      </a>
+      <a class="admin-nav-link {{ request()->routeIs('admin.acteurs.*') ? 'active' : '' }}" href="{{ route('admin.acteurs.index') }}">
+        <svg viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M3 7l9-4 9 4M4 10v11M20 10v11"/></svg>
+        Acteurs
+      </a>
+      <a class="admin-nav-link {{ request()->routeIs('admin.textes.*') ? 'active' : '' }}" href="{{ route('admin.textes.index') }}">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 006.5 22H20V2H6.5A2.5 2.5 0 004 4.5v15z"/></svg>
+        Veille réglementaire
+      </a>
+      <a class="admin-nav-link {{ request()->routeIs('admin.etudes.*') ? 'active' : '' }}" href="{{ route('admin.etudes.index') }}">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        Études
+      </a>
+      <a class="admin-nav-link {{ request()->routeIs('admin.actualites.*') ? 'active' : '' }}" href="{{ route('admin.actualites.index') }}">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        Actualités CNEF
+      </a>
+      <a class="admin-nav-link {{ request()->routeIs('admin.veille-innovations.*') ? 'active' : '' }}" href="{{ route('admin.veille-innovations.index') }}">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20"/></svg>
+        Veille innovation
+      </a>
+      <a class="admin-nav-link {{ request()->routeIs('admin.liens.*') ? 'active' : '' }}" href="{{ route('admin.liens.index') }}">
+        <svg viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        Liens utiles
+      </a>
+    </details>
 
-    <div class="admin-nav-group">Baromètre économique</div>
-    <a class="admin-nav-link {{ request()->routeIs('admin.secteurs.*') ? 'active' : '' }}" href="{{ route('admin.secteurs.index') }}">
-      <svg viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
-      Secteurs économiques <span class="admin-nav-count">{{ \App\Models\SecteurEconomique::count() }}</span>
-    </a>
-    <a class="admin-nav-link {{ request()->routeIs('admin.baro-kpis.*') ? 'active' : '' }}" href="{{ route('admin.baro-kpis.index') }}">
-      <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622"/></svg>
-      Indicateurs clés <span class="admin-nav-count">{{ \App\Models\BaroKpi::count() }}</span>
-    </a>
+    <details class="admin-nav-group" name="admin-menu" @if(request()->routeIs('admin.secteurs.*', 'admin.baro-kpis.*')) open @endif>
+      <summary>Baromètre économique</summary>
+      <a class="admin-nav-link {{ request()->routeIs('admin.secteurs.*') ? 'active' : '' }}" href="{{ route('admin.secteurs.index') }}">
+        <svg viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+        Secteurs économiques
+      </a>
+      <a class="admin-nav-link {{ request()->routeIs('admin.baro-kpis.*') ? 'active' : '' }}" href="{{ route('admin.baro-kpis.index') }}">
+        <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622"/></svg>
+        Indicateurs clés
+      </a>
+    </details>
 
-    <div class="admin-nav-group">Communication</div>
-    <a class="admin-nav-link {{ request()->routeIs('admin.messages.*') ? 'active' : '' }}" href="{{ route('admin.messages.index') }}">
-      <svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-      Messages de contact <span class="admin-nav-count">{{ \App\Models\ContactMessage::count() }}</span>
-    </a>
+    <details class="admin-nav-group" name="admin-menu" @if(request()->routeIs('admin.messages.*')) open @endif>
+      <summary>Communication</summary>
+      <a class="admin-nav-link {{ request()->routeIs('admin.messages.*') ? 'active' : '' }}" href="{{ route('admin.messages.index') }}">
+        <svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Messages de contact
+      </a>
+    </details>
 
-    <div class="admin-nav-group">Médiation Financière</div>
-    <a class="admin-nav-link" href="{{ config('app.mediation_portal_url', 'http://cnef-mediation.test') }}/admin" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-      Portail Médiation (Back-office) ↗
-    </a>
   </nav>
 
   <div class="admin-sidebar-foot">
     <div class="admin-sidebar-user">
       Connecté en tant que<br>
-      <strong>{{ auth()->user()->name }}</strong>
+      <strong translate="no">{{ auth()->user()->name }}</strong>
     </div>
     <form method="POST" action="{{ route('admin.logout') }}">
       @csrf

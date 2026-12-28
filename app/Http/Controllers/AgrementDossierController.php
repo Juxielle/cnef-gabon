@@ -37,7 +37,9 @@ class AgrementDossierController extends Controller
 
         return redirect()->route('agrement-dossiers.index')
             ->with('dossier_reference', $reference)
-            ->with('success', 'Votre dossier a été transmis au CNEF. Conservez précieusement son numéro de suivi.');
+            ->with('success', app()->isLocale('en')
+                ? 'Your application has been submitted to CNEF. Keep your tracking number safe.'
+                : 'Votre dossier a été transmis au CNEF. Conservez précieusement son numéro de suivi.');
     }
 
     public function track(Request $request): View

@@ -39,7 +39,7 @@
               <div class="track-alert">Des pièces complémentaires sont requises. Le CNEF contactera le responsable du dossier.</div>
             @endif
             @if ($dossier->commentaire_suivi)
-              <div class="track-comment"><strong>Information du CNEF</strong><p>{{ $dossier->commentaire_suivi }}</p></div>
+              <div class="track-comment"><strong>Information du CNEF</strong><p translate="no">{{ $dossier->commentaire_suivi }}</p></div>
             @endif
             @if (!in_array($dossier->statut, ['incomplet', 'rejete']))
               <ol class="track-steps">
@@ -64,7 +64,7 @@
       <h3>Informations sur l’acteur</h3>
       <div class="frow"><div class="fg"><label class="fl">Raison sociale *</label><input class="fi" name="raison_sociale" value="{{ old('raison_sociale') }}" required>@error('raison_sociale')<div class="form-error">{{ $message }}</div>@enderror</div><div class="fg"><label class="fl">Forme juridique</label><input class="fi" name="forme_juridique" value="{{ old('forme_juridique') }}" placeholder="SA, SARL, Coopérative…"></div></div>
       <div class="frow"><div class="fg"><label class="fl">Numéro RCCM</label><input class="fi" name="numero_rccm" value="{{ old('numero_rccm') }}"></div><div class="fg"><label class="fl">Numéro NIF</label><input class="fi" name="numero_nif" value="{{ old('numero_nif') }}"></div></div>
-      <div class="fg"><label class="fl">Type d’agrément demandé *</label><select class="fsel" name="type_agrement" required><option value="">— Sélectionnez —</option>@foreach(['Établissement de crédit','Établissement de paiement / monnaie électronique','Intermédiaire de marché / société de gestion','Compagnie ou intermédiaire d’assurance','Institution de microfinance','Bureau de change','Autre activité financière'] as $type)<option @selected(old('type_agrement') === $type)>{{ $type }}</option>@endforeach</select>@error('type_agrement')<div class="form-error">{{ $message }}</div>@enderror</div>
+      <div class="fg"><label class="fl">Type d’agrément demandé *</label><select class="fsel" name="type_agrement" required><option value="">— Sélectionnez —</option>@foreach(['Établissement de crédit','Établissement de paiement / monnaie électronique','Intermédiaire de marché / société de gestion','Compagnie ou intermédiaire d’assurance','Institution de microfinance','Bureau de change','Autre activité financière'] as $type)<option value="{{ $type }}" @selected(old('type_agrement') === $type)>{{ $type }}</option>@endforeach</select>@error('type_agrement')<div class="form-error">{{ $message }}</div>@enderror</div>
       <h3>Responsable du dossier</h3>
       <div class="frow"><div class="fg"><label class="fl">Nom complet *</label><input class="fi" name="nom_contact" value="{{ old('nom_contact') }}" required>@error('nom_contact')<div class="form-error">{{ $message }}</div>@enderror</div><div class="fg"><label class="fl">Téléphone *</label><input class="fi" type="tel" name="telephone" value="{{ old('telephone') }}" required>@error('telephone')<div class="form-error">{{ $message }}</div>@enderror</div></div>
       <div class="fg"><label class="fl">Adresse email *</label><input class="fi" type="email" name="email" value="{{ old('email') }}" required>@error('email')<div class="form-error">{{ $message }}</div>@enderror</div>

@@ -33,11 +33,9 @@
                     $value = count($value).' élément(s)';
                 } elseif (is_bool($value)) {
                     $value = $value ? 'Oui' : 'Non';
-                } elseif (is_string($value) && mb_strlen($value) > 70) {
-                    $value = mb_substr($value, 0, 70).'…';
                 }
               @endphp
-              <td>{{ $value }}</td>
+              <td><span class="admin-cell-text">{{ $value }}</span></td>
             @endforeach
             <td>
               <div class="admin-table-actions">
@@ -45,7 +43,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                   Modifier
                 </a>
-                <form method="POST" action="{{ route($routeBase.'.destroy', $item->id) }}" onsubmit="return confirm('Confirmer la suppression ?');">
+                <form method="POST" action="{{ route($routeBase.'.destroy', $item->id) }}" data-confirm="{{ app()->isLocale('en') ? 'Confirm deletion?' : 'Confirmer la suppression ?' }}" onsubmit="return confirm(this.dataset.confirm)">
                   @csrf
                   @method('DELETE')
                   <button type="submit" class="abtn abtn-danger abtn-sm">
@@ -63,10 +61,6 @@
     </table>
   </div>
 
-  @if ($items->hasPages())
-    <div style="padding:16px 22px;border-top:1px solid var(--brd)">
-      {{ $items->links() }}
-    </div>
-  @endif
+  {{ $items->onEachSide(1)->links() }}
 </div>
 @endsection

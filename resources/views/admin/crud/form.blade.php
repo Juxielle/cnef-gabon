@@ -207,12 +207,13 @@ document.querySelectorAll('[data-svg-picker]').forEach(function (picker) {
   const error = picker.querySelector('[data-svg-error]');
   const mode = picker.dataset.mode;
 
+  const english = document.documentElement.lang === 'en';
   function selectSvg(svg, selectedOption) {
     value.value = svg;
     preview.innerHTML = mode === 'fragment'
       ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + svg + '</svg>'
       : svg;
-    status.textContent = 'Icône sélectionnée';
+    status.textContent = english ? 'Icon selected' : 'Icône sélectionnée';
     error.hidden = true;
     picker.querySelectorAll('[data-svg-option]').forEach(function (option) {
       option.classList.toggle('selected', option === selectedOption);
@@ -227,7 +228,7 @@ document.querySelectorAll('[data-svg-picker]').forEach(function (picker) {
     const file = event.target.files[0];
     if (!file) return;
     if (file.size > 512 * 1024) {
-      error.textContent = 'Le fichier SVG ne doit pas dépasser 512 Ko.';
+      error.textContent = english ? 'The SVG file must not exceed 512 KB.' : 'Le fichier SVG ne doit pas dépasser 512 Ko.';
       error.hidden = false;
       return;
     }
@@ -237,7 +238,7 @@ document.querySelectorAll('[data-svg-picker]').forEach(function (picker) {
       const svg = documentSvg.documentElement;
       const unsafe = svg.querySelector('script, foreignObject, iframe, object, embed, style, [onload], [onclick]');
       if (svg.nodeName.toLowerCase() !== 'svg' || unsafe || documentSvg.querySelector('parsererror')) {
-        error.textContent = 'Ce fichier SVG est invalide ou contient du contenu non autorisé.';
+        error.textContent = english ? 'Invalid SVG file or prohibited content.' : 'Ce fichier SVG est invalide ou contient du contenu non autorisé.';
         error.hidden = false;
         return;
       }
@@ -249,8 +250,8 @@ document.querySelectorAll('[data-svg-picker]').forEach(function (picker) {
   const clear = picker.querySelector('[data-svg-clear]');
   if (clear) clear.addEventListener('click', function () {
     value.value = '';
-    preview.innerHTML = '<span>Aucune sélection</span>';
-    status.textContent = 'Aucune icône sélectionnée';
+    preview.textContent = english ? 'No selection' : 'Aucune sélection';
+    status.textContent = english ? 'No icon selected' : 'Aucune icône sélectionnée';
     picker.querySelectorAll('[data-svg-option]').forEach(function (option) { option.classList.remove('selected'); });
   });
 });

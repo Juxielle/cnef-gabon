@@ -35,7 +35,7 @@ abstract class CrudController extends Controller
 
     public function index(): View
     {
-        $items = $this->model::query()->orderBy($this->orderColumn)->paginate(15);
+        $items = $this->model::query()->orderBy($this->orderColumn)->orderBy('id')->paginate(15);
 
         return view('admin.crud.index', [
             'title' => $this->title,
@@ -109,7 +109,12 @@ abstract class CrudController extends Controller
             }
         }
 
-        $data = $request->validate($rules);
+        $labels = collect($this->fields())->pluck('label', 'name');
+        if (app()->isLocale('en')) {
+            $catalogue = trans('site');
+            $labels = $labels->map(fn ($label) => $catalogue[$label] ?? $label);
+        }
+        $data = $request->validate($rules, [], $labels->all());
 
         foreach ($this->fields() as $field) {
             if (($field['type'] ?? null) === 'json' && array_key_exists($field['name'], $data)) {

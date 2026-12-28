@@ -23,11 +23,11 @@ class AgrementDossierController extends SubmissionController
         return [
             ['label' => 'Référence', 'value' => $item->reference], ['label' => 'Raison sociale', 'value' => $item->raison_sociale],
             ['label' => 'Forme juridique', 'value' => $item->forme_juridique ?: '—'], ['label' => 'RCCM', 'value' => $item->numero_rccm ?: '—'],
-            ['label' => 'NIF', 'value' => $item->numero_nif ?: '—'], ['label' => "Type d’agrément", 'value' => $item->type_agrement],
+            ['label' => 'NIF', 'value' => $item->numero_nif ?: '—'], ['label' => "Type d’agrément", 'value' => $item->type_agrement, 'translate' => true],
             ['label' => 'Responsable', 'value' => $item->nom_contact], ['label' => 'Email', 'value' => $item->email],
             ['label' => 'Téléphone', 'value' => $item->telephone], ['label' => 'Présentation', 'value' => $item->description ?: '—', 'full' => true],
             ['label' => 'Pièces jointes', 'files' => $item->pieces_jointes ?? [], 'full' => true],
-            ['label' => 'Déposé le', 'value' => $item->created_at->format('d/m/Y à H:i')],
+            ['label' => 'Déposé le', 'value' => $item->created_at->format(app()->isLocale('en') ? 'd/m/Y H:i' : 'd/m/Y à H:i')],
         ];
     }
 }

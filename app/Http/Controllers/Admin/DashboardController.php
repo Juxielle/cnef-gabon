@@ -21,7 +21,6 @@ class DashboardController extends Controller
     {
         $stats = [
             ['label' => 'Acteurs réglementés', 'value' => Acteur::count(), 'route' => 'admin.acteurs.index'],
-            ['label' => 'Dossiers d’agrément', 'value' => AgrementDossier::count(), 'route' => 'admin.agrement-dossiers.index'],
             ['label' => 'Textes réglementaires', 'value' => TexteReglementaire::count(), 'route' => 'admin.textes.index'],
             ['label' => 'Études publiées', 'value' => Etude::count(), 'route' => 'admin.etudes.index'],
             ['label' => 'Secteurs baromètre', 'value' => SecteurEconomique::count(), 'route' => 'admin.secteurs.index'],
@@ -32,10 +31,13 @@ class DashboardController extends Controller
         ];
 
         $pending = [
-            ['label' => 'Messages de contact non traités', 'value' => ContactMessage::where('traite', false)->count(), 'route' => 'admin.messages.index'],
-            ['label' => 'Dossiers d’agrément en instruction', 'value' => AgrementDossier::where('statut', 'en_cours')->count(), 'route' => 'admin.agrement-dossiers.index'],
+            ['label' => 'Messages non traités', 'value' => ContactMessage::where('traite', false)->count(), 'route' => 'admin.messages.index'],
+            ['label' => 'Dossiers en instruction', 'value' => AgrementDossier::where('statut', 'instruction')->count(), 'route' => 'admin.agrement-dossiers.index'],
+            ['label' => 'Total des dossiers d’agrément', 'value' => AgrementDossier::count(), 'route' => 'admin.agrement-dossiers.index'],
         ];
 
-        return view('admin.dashboard', compact('stats', 'pending'));
+        $recent = Actualite::latest()->orderByDesc('id')->limit(3)->get(['id', 'titre', 'date_publication']);
+
+        return view('admin.dashboard', compact('stats', 'pending', 'recent'));
     }
 }

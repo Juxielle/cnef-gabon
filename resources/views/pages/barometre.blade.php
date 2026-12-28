@@ -47,6 +47,11 @@
       @endforeach
     </div>
 
+    <template id="chart-periods">
+      @foreach ($secteurActif->chart_categories ?? [] as $period)
+        <span>{{ $period }}</span>
+      @endforeach
+    </template>
     <div class="charts-grid">
       <div class="chart-box">
         <div class="cb-title">{{ $secteurActif->chart_label_1 }}</div>
@@ -81,13 +86,16 @@
 <script>
   setInterval(() => {
     const el = document.getElementById('baro-time');
-    if (el) el.textContent = new Date().toLocaleTimeString('fr-FR');
+    if (el) el.textContent = new Date().toLocaleTimeString(document.documentElement.lang);
   }, 1000);
+
+  const periods = document.getElementById('chart-periods').content.querySelectorAll('span');
+  const chartLabels = Array.from(periods, period => period.textContent);
 
   new Chart(document.getElementById('chart-1'), {
     type: 'line',
     data: {
-      labels: @json($secteurActif->chart_categories),
+      labels: chartLabels,
       datasets: [{ data: @json($secteurActif->chart_dataset_1), borderColor: '#059669', backgroundColor: 'rgba(5,150,105,0.08)', tension: .4, pointRadius: 3, pointBackgroundColor: '#059669', fill: true }]
     },
     options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { grid: { color: 'rgba(0,0,0,0.05)' } }, x: { grid: { display: false } } } }
@@ -95,7 +103,7 @@
   new Chart(document.getElementById('chart-2'), {
     type: 'bar',
     data: {
-      labels: @json($secteurActif->chart_categories),
+      labels: chartLabels,
       datasets: [{ data: @json($secteurActif->chart_dataset_2), backgroundColor: 'rgba(232,163,23,0.7)', borderColor: '#E8A317', borderWidth: 1.5, borderRadius: 4 }]
     },
     options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { grid: { color: 'rgba(0,0,0,0.05)' } }, x: { grid: { display: false } } } }

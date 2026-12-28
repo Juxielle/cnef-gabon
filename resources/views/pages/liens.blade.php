@@ -22,7 +22,7 @@
               {!! $lien->drapeau_svg !!}
             @else
               <div style="width:44px;height:28px;border-radius:4px;background:var(--gris);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--txt3);margin-bottom:10px">
-                {{ substr(collect(explode(' ', $lien->nom))->map(fn($w) => $w[0] ?? '')->implode(''), 0, 3) }}
+                {{ mb_substr(collect(explode(' ', $lien->nom))->map(fn($w) => mb_substr($w, 0, 1))->implode(''), 0, 3) }}
               </div>
             @endif
             <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:3px">

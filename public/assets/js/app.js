@@ -195,7 +195,7 @@ function renderFileList(inputId, listId) {
     <div class="file-item">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-linecap="round"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
       <span class="file-item-name">${f.name}</span>
-      <span style="font-size:11px;color:rgba(255,255,255,.3)">${(f.size / 1024).toFixed(0)} Ko</span>
+      <span style="font-size:11px;color:rgba(255,255,255,.3)">${(f.size / 1024).toFixed(0)} ${document.documentElement.lang === 'en' ? 'KB' : 'Ko'}</span>
     </div>`).join('');
 }
 
@@ -214,13 +214,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const ask = async question => {
     const value = question.trim(); if (!value || submit.disabled) return;
     root.querySelector('.chat-suggestions')?.remove(); bubble(value, 'user'); input.value = ''; submit.disabled = true;
-    const waiting = bubble('Je recherche l’information…', 'bot loading');
+    const waiting = bubble(document.documentElement.lang === 'en' ? 'Searching…' : 'Je recherche l’information…', 'bot loading');
     try {
       const response = await fetch(root.dataset.endpoint, {method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').content},body:JSON.stringify({message:value})});
       if (!response.ok) throw new Error('Request failed');
       const data = await response.json(); waiting.remove(); bubble(data.answer, 'bot');
       if (data.action?.url) { const link = document.createElement('a'); link.className = 'chat-action'; link.href = data.action.url; link.textContent = `${data.action.label} →`; messages.appendChild(link); }
-    } catch (_) { waiting.textContent = 'Le service est momentanément indisponible. Contactez le CNEF au +241 11 72 20 00 ou à contact@cnef.ga.'; waiting.classList.remove('loading'); }
+    } catch (_) { waiting.textContent = document.documentElement.lang === 'en' ? 'The service is temporarily unavailable. Contact CNEF at +241 11 72 20 00 or contact@cnef.ga.' : 'Le service est momentanément indisponible. Contactez le CNEF au +241 11 72 20 00 ou à contact@cnef.ga.'; waiting.classList.remove('loading'); }
     finally { submit.disabled = false; input.focus(); messages.scrollTop = messages.scrollHeight; }
   };
   form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });

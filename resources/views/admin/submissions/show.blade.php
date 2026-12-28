@@ -30,7 +30,7 @@
               <div style="font-size:13px;color:var(--txt3)">Aucune pièce jointe.</div>
             @endif
           @else
-            <div style="font-size:13.5px;color:var(--txt);line-height:1.6;white-space:pre-line">{{ $field['value'] }}</div>
+            <div @unless($field['translate'] ?? false) translate="no" @endunless style="font-size:13.5px;color:var(--txt);line-height:1.6;white-space:pre-line">{{ $field['value'] }}</div>
           @endif
         </div>
       @endforeach
@@ -73,7 +73,7 @@
     </form>
 
     <div style="padding:0 22px 22px">
-      <form method="POST" action="{{ route($routeBase.'.destroy', $item->id) }}" onsubmit="return confirm('Confirmer la suppression définitive ?');">
+      <form method="POST" action="{{ route($routeBase.'.destroy', $item->id) }}" data-confirm="{{ app()->isLocale('en') ? 'Confirm permanent deletion?' : 'Confirmer la suppression définitive ?' }}" onsubmit="return confirm(this.dataset.confirm)">
         @csrf
         @method('DELETE')
         <button type="submit" class="abtn abtn-danger" style="width:100%;justify-content:center">

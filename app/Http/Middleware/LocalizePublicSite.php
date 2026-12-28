@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\LocalTranslator;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -10,64 +11,120 @@ use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 class LocalizePublicSite
 {
+    public function __construct(private LocalTranslator $translator) {}
+
     public function handle(Request $request, Closure $next): SymfonyResponse
     {
-        $supported = array_keys(config('locales.supported', []));
         $selected = $request->session()->get('locale');
-        $locale = in_array($selected, $supported, true)
+        $locale = in_array($selected, array_keys(config('locales.supported')), true)
             ? $selected
-            : config('locales.default', 'fr');
+            : config('locales.default');
 
         App::setLocale($locale);
         $response = $next($request);
 
-        $catalogue = lang_path($locale.'/site.php');
-
-        if ($request->is('admin', 'admin/*') || $locale === config('locales.default', 'fr') ||
-            ! is_file($catalogue) || ! $response instanceof Response ||
-            ! str_contains((string) $response->headers->get('Content-Type'), 'text/html')) {
+        if ($locale === config('locales.default') || ! is_file(lang_path($locale.'/site.php')) ||
+            ! $response instanceof Response || ! str_contains((string) $response->headers->get('Content-Type'), 'text/html')) {
             return $response;
         }
 
-        $translations = require $catalogue;
-        uksort($translations, fn (string $a, string $b) => strlen($b) <=> strlen($a));
+        $translations = trans('site');
         $html = $response->getContent();
-
-        $html = preg_replace_callback('/(?<=>)([^<>]+)(?=<)/u', function (array $match) use ($translations) {
-            return $this->translateText($match[1], $translations);
-        }, $html) ?? $html;
-
-        $html = preg_replace_callback('/\b(placeholder|aria-label|title|content)=("|\')(.*?)\2/u', function (array $match) use ($translations) {
-            return $match[1].'='.$match[2].$this->translateText($match[3], $translations).$match[2];
-        }, $html) ?? $html;
-
-        $response->setContent($html);
+        $missing = [];
+        $rendered = $this->render($html, $translations, $missing);
+        $automatic = $this->translator->translate(array_keys($missing));
+        if ($automatic) {
+            $rendered = $this->render($html, $translations + $automatic, $missing);
+        }
+        $response->setContent($rendered);
 
         return $response;
     }
 
-    private function translateText(string $value, array $translations): string
+    private function render(string $html, array $translations, array &$missing): string
     {
-        $leading = preg_match('/^\s*/u', $value, $match) ? $match[0] : '';
-        $trailing = preg_match('/\s*$/u', $value, $match) ? $match[0] : '';
-        $text = trim($value);
+        // Keep scripts, styles, editable values and explicitly marked original content intact.
+        $pattern = <<<'REGEX'
+~<!--.*?-->|<(script|style)\b[^>]*>.*?</\1\s*>|<(\w+)\b[^>]*\btranslate="no"[^>]*>.*?</\2\s*>|(?<=>)([^<]+)(?=</textarea>)|<(?:[^>"']++|"[^"]*"|'[^']*')*>|[^<]++~isu
+REGEX;
+        return preg_replace_callback($pattern, function ($match) use ($translations, &$missing) {
+            $token = $match[0];
+            if (count($match) > 1 || str_starts_with($token, '<!--')) {
+                return $token;
+            }
+            if ($token[0] !== '<') {
+                return $this->translateText($token, $translations, $missing);
+            }
 
+            // Only description metadata is prose. Never translate CSRF tokens, URLs or form values.
+            $attributes = str_starts_with($token, '<meta name="description"')
+                ? 'content'
+                : 'placeholder|aria-label|title|alt|data-member-name';
+
+            return preg_replace_callback('/\s('.$attributes.')=(["\'])(.*?)\2/s',
+                function ($attr) use ($translations, &$missing) {
+                    return ' '.$attr[1].'='.$attr[2].$this->translateText($attr[3], $translations, $missing).$attr[2];
+                }, $token
+            );
+        }, $html) ?? $html;
+    }
+
+    private function translateText(string $value, array $translations, array &$missing): string
+    {
+        $text = trim($value);
         if ($text === '') {
             return $value;
         }
 
         $decoded = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $key = trim(preg_replace('/\s+/u', ' ', $decoded));
+        $translated = $this->translateLabel($key, $translations, $missing);
 
-        if (isset($translations[$decoded])) {
-            return $leading.htmlspecialchars($translations[$decoded], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').$trailing;
+        return $translated === $key ? $value : str_replace($text, e($translated), $value);
+    }
+
+    private function translateLabel(string $text, array $translations, array &$missing): string
+    {
+        if (is_string($translations[$text] ?? null)) {
+            return $translations[$text];
         }
 
-        $translated = strtr($decoded, $translations);
-
-        if ($translated === $decoded) {
-            return $value;
+        // Only match complete labels and known templates, never individual words in free text.
+        if (preg_match('/^[▲▼+\- ]*\d+,\d+(?:%|pts?| M| MT|×)?$/u', $text)) {
+            return str_replace(',', '.', $text);
         }
 
-        return $leading.htmlspecialchars($translated, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').$trailing;
+        foreach ($translations['_patterns'] ?? [] as $pattern => $replacement) {
+            if (preg_match($pattern, $text)) {
+                return preg_replace($pattern, $replacement, $text);
+            }
+        }
+
+        foreach ([' | ', ' — ', ' · '] as $separator) {
+            if (str_contains($text, $separator)) {
+                return implode($separator, array_map(
+                    function ($part) use ($translations, &$missing) {
+                        return $this->translateLabel($part, $translations, $missing);
+                    },
+                    explode($separator, $text)
+                ));
+            }
+        }
+
+        if (preg_match('/^(?:(\d{1,2}) )?(\pL+) (\d{4})$/u', $text, $date)) {
+            $month = $translations['_months'][mb_strtolower($date[2])] ?? null;
+            if ($month) {
+                return trim($date[1].' '.$month.' '.$date[3]);
+            }
+        }
+
+        if (preg_match('/\p{L}{2,}/u', $text)
+            && ! preg_match('~^(?:https?://|www\.|[\w.+-]+@|Page \d+$|AGR-[A-Z0-9-]+$|© \d{4} CNEF Gabon$|[\W\d]+(?:pts?|m³|MT)$)~iu', $text)
+            && ! preg_match('/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) \d{1,2} [a-z]+ \d{4}$/i', $text)
+            && ! in_array($text, $translations['_unchanged'] ?? [], true)) {
+            $missing[$text] = true;
+        }
+
+        return $text;
     }
 }

@@ -30,9 +30,9 @@ class ContactMessageController extends SubmissionController
         return [
             ['label' => 'Nom', 'value' => $item->nom],
             ['label' => 'Email', 'value' => $item->email],
-            ['label' => 'Objet', 'value' => $item->objet],
+            ['label' => 'Objet', 'value' => $item->objet, 'translate' => true],
             ['label' => 'Message', 'value' => $item->message, 'full' => true],
-            ['label' => 'Reçu le', 'value' => $item->created_at->format('d/m/Y à H:i')],
+            ['label' => 'Reçu le', 'value' => $item->created_at->format(app()->isLocale('en') ? 'd/m/Y H:i' : 'd/m/Y à H:i')],
         ];
     }
 }

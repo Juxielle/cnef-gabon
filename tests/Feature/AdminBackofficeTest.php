@@ -65,6 +65,24 @@ class AdminBackofficeTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_sidebar_opens_only_the_group_containing_the_active_link(): void
+    {
+        $this->actingAs(User::first());
+
+        foreach (['dashboard' => 0, 'acteurs.create' => 1, 'secteurs.index' => 1, 'messages.index' => 1] as $page => $expected) {
+            $html = $this->get(route('admin.'.$page))->assertOk()->getContent();
+            $document = new \DOMDocument();
+            $document->loadHTML($html, LIBXML_NOERROR | LIBXML_NOWARNING);
+            $xpath = new \DOMXPath($document);
+            $groups = '//nav/details[@name="admin-menu"]';
+
+            $this->assertSame(3, $xpath->query($groups)->length, $page);
+            $this->assertStringNotContainsString('Portail Médiation (Back-office)', $html);
+            $this->assertSame($expected, $xpath->query($groups.'[@open]')->length, $page);
+            $this->assertSame($expected, $xpath->query($groups.'[@open]/a[contains(@class, " active")]')->length, $page);
+        }
+    }
+
     /** @return array<string,array{0:string}> */
     public static function crudResources(): array
     {
@@ -87,7 +105,8 @@ class AdminBackofficeTest extends TestCase
     {
         $this->actingAs(User::first());
 
-        $this->get("/admin/{$resource}")->assertStatus(200);
+        $this->get("/admin/{$resource}")->assertOk()
+            ->assertSeeInOrder(['</table>', 'class="admin-pagination"', 'Précédent', 'Suivant'], false);
         $this->get("/admin/{$resource}/create")->assertStatus(200);
     }
 
@@ -232,6 +251,29 @@ class AdminBackofficeTest extends TestCase
             'description' => 'Test de validation.',
             'icone_svg' => '<path d="M1 1" onload="alert(1)"/>',
         ])->assertSessionHasErrors('icone_svg');
+    }
+
+    public function test_submission_pagination_is_below_the_table_and_navigates_between_pages(): void
+    {
+        $this->actingAs(User::first());
+        $this->get('/admin/agrement-dossiers')->assertOk()
+            ->assertSeeInOrder(['</table>', 'class="admin-pagination"', 'Précédent', 'Suivant'], false);
+
+        foreach (range(1, 16) as $number) {
+            ContactMessage::create([
+                'nom' => sprintf('Contact %02d', $number),
+                'email' => 'contact@example.com',
+                'objet' => 'Question',
+                'message' => 'Test',
+            ]);
+        }
+
+        $this->get('/admin/messages')->assertOk()
+            ->assertSeeInOrder(['Contact 16', '</table>', '1–15 sur 16', 'rel="next"'], false)
+            ->assertDontSee('Contact 01');
+        $this->get('/admin/messages?page=2')->assertOk()
+            ->assertSeeInOrder(['Contact 01', '</table>', 'Page 2 sur 2', 'rel="prev"'], false)
+            ->assertDontSee('rel="next"', false);
     }
 
     public function test_contact_message_boolean_status(): void

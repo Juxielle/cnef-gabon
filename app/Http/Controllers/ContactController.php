@@ -13,6 +13,8 @@ class ContactController extends Controller
 
         $prenom = explode(' ', $request->input('nom'))[0];
 
-        return back()->with('success', "Message envoyé, {$prenom}. Le CNEF vous répondra dans les meilleurs délais.");
+        return back()->with('success', app()->isLocale('en')
+            ? "Message sent, {$prenom}. CNEF will respond as soon as possible."
+            : "Message envoyé, {$prenom}. Le CNEF vous répondra dans les meilleurs délais.");
     }
 }

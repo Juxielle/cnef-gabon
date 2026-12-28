@@ -70,7 +70,7 @@
     <span class="members-album-count" aria-live="polite">{{ $members->first()['name'] }}</span>
   </div>
 
-  <div style="flex:1;display:flex;align-items:center;padding:60px 5vw 152px;position:relative;z-index:2">
+  <div class="hcar-content">
     <div style="max-width:720px">
       <div class="hero-badge"><span class="hero-dot"></span>Autorité de régulation financière — République Gabonaise</div>
       <h1 class="hero-h1">Conseiller, formuler des recommandations et mener des études de politique économique, monétaire, bancaire et financière du <em>Gabon</em>.</h1>
@@ -79,10 +79,10 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
           Baromètre économique
         </a>
-        <a class="btn-ghost" href="{{ route('mediation.index') }}">Médiation financière — gratuite</a>
+        <a class="btn-ghost" href="{{ route('mediation.index') }}">Médiation financière</a>
       </div>
 
-      <div style="margin-top:64px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1)">
+      <div class="hero-social">
         <p style="font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:14px">Suivre le CNEF</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <a href="https://wa.me/24111722000" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);text-decoration:none;color:#fff">
