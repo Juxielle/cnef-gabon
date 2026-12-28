@@ -54,7 +54,10 @@ class LienUtileSeeder extends Seeder
         $ordre = 0;
         foreach ($groupes as $groupe => $liens) {
             foreach ($liens as $lien) {
-                LienUtile::create($lien + ['groupe' => $groupe, 'ordre' => $ordre++]);
+                LienUtile::firstOrCreate(
+                    ['nom' => $lien['nom']],
+                    $lien + ['groupe' => $groupe, 'ordre' => $ordre++]
+                );
             }
         }
     }
